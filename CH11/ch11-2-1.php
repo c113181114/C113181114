@@ -9,10 +9,13 @@
 
 <?php
 // 建立 MySQL 的資料庫連接
-$link = mysqli_connect("localhost", "root", "", "myschool_C123456")
+$link = mysqli_connect("localhost", "root", "", "myschool_c113181114")
     or die("無法開啟 MySQL 資料庫連接！<br/>");
 
-echo "資料庫 myschool_C123456 開啟成功！<br/>";
+// 設定中文編碼
+mysqli_set_charset($link, "utf8mb4");
+
+echo "資料庫 myschool_c113181114 開啟成功！<br/>";
 
 $sql = "SELECT * FROM students"; // 指定 SQL 查詢字串
 
@@ -28,6 +31,7 @@ if ($result = mysqli_query($link, $sql)) {
         echo $row["sno"] . "-" . $row["name"] . "<br/>";
     }
 
+    // 釋放查詢結果
     mysqli_free_result($result);
 
 } else {
