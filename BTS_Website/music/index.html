@@ -1,0 +1,1999 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS | PURPLE GALAXY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple:#a77aff;
+    --light:#d9c5ff;
+    --bg:#080613;
+    --panel:#171127;
+    --text:#ffffff;
+    --muted:#aaa0bd;
+    --border:#a77aff44;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+}
+
+body.light {
+    --bg:#f1eaff;
+    --panel:#ffffff;
+    --text:#281b40;
+    --muted:#766b89;
+    --border:#a77aff66;
+}
+
+button,input {font-family:inherit;}
+
+/* =========================
+   全新：紫色星際能量門進場動畫
+========================= */
+#intro{
+    position:fixed;inset:0;z-index:99999;background:#05030d;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    overflow:hidden;transition:opacity 1.1s ease,visibility 1.1s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-grid{
+    position:absolute;inset:-30%;opacity:.22;
+    background-image:linear-gradient(#a77aff33 1px,transparent 1px),
+                     linear-gradient(90deg,#a77aff33 1px,transparent 1px);
+    background-size:55px 55px;transform:perspective(500px) rotateX(65deg) scale(1.5);
+    animation:gridDrift 5s linear infinite;
+}
+.intro-beam{
+    position:absolute;left:50%;top:50%;width:2px;height:150vh;
+    background:linear-gradient(transparent,#d8c1ff,white,#a77aff,transparent);
+    box-shadow:0 0 35px 8px #a77aff88;transform:translate(-50%,-50%) scaleY(0);
+    animation:beamOpen 1.4s .25s ease-out forwards;
+}
+.intro-emblem{
+    width:190px;height:190px;position:relative;display:grid;place-items:center;
+    animation:emblemFloat 3s ease-in-out infinite;
+}
+.intro-emblem:before,.intro-emblem:after{
+    content:"";position:absolute;inset:0;border:1px solid #d6bdff99;border-radius:28%;
+    box-shadow:0 0 35px #a77aff66,inset 0 0 25px #a77aff33;
+    transform:rotate(45deg);animation:emblemSpin 9s linear infinite;
+}
+.intro-emblem:after{inset:19px;border-color:#fff9;transform:rotate(0);animation:emblemSpin 7s linear infinite reverse}
+.intro-core{
+    width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,#fff 0 4%,#e6d5ff 12%,#a77aff 35%,#5a25a5 65%,transparent 75%);
+    filter:drop-shadow(0 0 28px #b78aff);animation:coreBeat 1.3s ease-in-out infinite alternate;
+}
+.intro-title{
+    margin-top:38px;font-size:clamp(38px,8vw,64px);font-weight:800;
+    letter-spacing:clamp(10px,2vw,20px);color:white;
+    text-shadow:0 0 12px #fff,0 0 35px #a77aff,0 0 75px #7b3cff;
+    animation:letterReveal 1.4s .45s both;
+}
+.intro-sub{margin-top:12px;color:#cdb7ff;letter-spacing:6px;font-size:10px;animation:fadeUp 1s 1s both}
+.intro-status{margin-top:34px;color:#9c82c8;font-size:10px;letter-spacing:4px}
+.intro-status:after{content:"";display:block;width:180px;height:2px;margin:13px auto 0;
+    background:linear-gradient(90deg,transparent,#fff,#a77aff,transparent);
+    transform-origin:left;animation:statusLoad 2.3s .4s ease-in-out both}
+.intro-particles{position:absolute;inset:0;pointer-events:none}
+.intro-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;
+    box-shadow:0 0 12px 3px #b88aff;animation:particleFly 2.8s ease-out infinite}
+@keyframes gridDrift{to{background-position:0 110px,110px 0}}
+@keyframes beamOpen{0%{transform:translate(-50%,-50%) scaleY(0);opacity:0}35%{opacity:1}100%{transform:translate(-50%,-50%) scaleY(1);opacity:0}}
+@keyframes emblemSpin{to{transform:rotate(405deg)}}
+@keyframes coreBeat{to{transform:scale(1.25);filter:brightness(1.5) drop-shadow(0 0 40px #b78aff)}}
+@keyframes emblemFloat{50%{transform:translateY(-10px)}}
+@keyframes letterReveal{from{opacity:0;filter:blur(12px);transform:translateY(25px);letter-spacing:35px}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes statusLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes particleFly{0%{opacity:0;transform:translate(0,0) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+/* =========================
+   背景特效
+========================= */
+
+#stars {
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.star {
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from{opacity:.2;transform:scale(.6)}
+    to{opacity:1;transform:scale(1.5)}
+}
+
+.shooting-star {
+    position:absolute;
+    width:130px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#fff);
+    transform:rotate(-35deg);
+    animation:shoot 5s linear infinite;
+    opacity:0;
+}
+
+@keyframes shoot {
+    0%{transform:translate(0,0) rotate(-35deg);opacity:0}
+    10%{opacity:1}
+    35%{transform:translate(-400px,250px) rotate(-35deg);opacity:0}
+    100%{opacity:0}
+}
+
+.ambient {
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#854cff18;
+    filter:blur(90px);
+    z-index:-1;
+    pointer-events:none;
+    animation:float 9s ease-in-out infinite alternate;
+}
+
+.ambient.one {top:10%;left:-150px}
+.ambient.two {right:-150px;top:55%;animation-delay:2s}
+
+@keyframes float {
+    to{transform:translate(80px,100px) scale(1.3)}
+}
+
+#cursorGlow {
+    position:fixed;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:radial-gradient(circle,#a77aff18,transparent 70%);
+    pointer-events:none;
+    z-index:0;
+    transform:translate(-50%,-50%);
+}
+
+/* =========================
+   頁面進度條
+========================= */
+
+#scrollProgress {
+    position:fixed;
+    top:0;
+    left:0;
+    width:0;
+    height:3px;
+    background:linear-gradient(90deg,#8652ed,#fff,#bb92ff);
+    z-index:10001;
+    box-shadow:0 0 12px #b68aff;
+}
+
+/* =========================
+   導覽列
+========================= */
+
+nav {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:16px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0b0719d9;
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.logo {
+    font-size:25px;
+    color:#c09cff;
+    font-weight:800;
+    letter-spacing:5px;
+    text-decoration:none;
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a {
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    transition:.3s;
+}
+
+.nav-links a:hover {color:#c5a5ff}
+
+.nav-btn {
+    padding:8px 15px;
+    border:1px solid #a77aff;
+    color:white;
+    background:transparent;
+    border-radius:25px;
+    cursor:pointer;
+}
+
+.menu-toggle {
+    display:none;
+    color:white;
+    font-size:25px;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+/* =========================
+   首頁
+========================= */
+
+.hero {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+    padding:120px 20px 80px;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(ellipse at center,#7145c64c,transparent 65%);
+}
+
+.hero-orb {
+    position:absolute;
+    width:450px;
+    height:450px;
+    border:1px solid #b38aff22;
+    border-radius:50%;
+    box-shadow:0 0 80px #8c56e922;
+    animation:orb 15s linear infinite;
+}
+
+.hero-orb::before,
+.hero-orb::after {
+    content:"";
+    position:absolute;
+    inset:25px;
+    border:1px solid #b38aff33;
+    border-radius:50%;
+}
+
+.hero-orb::after {inset:55px}
+
+@keyframes orb {to{transform:rotate(360deg)}}
+
+.hero-label {
+    color:#d5bdff;
+    letter-spacing:8px;
+    font-size:12px;
+    z-index:1;
+    animation:rise 1s ease both;
+}
+
+.hero h1 {
+    font-size:clamp(90px,18vw,190px);
+    line-height:1.2;
+    letter-spacing:18px;
+    font-weight:800;
+    background:linear-gradient(120deg,#fff,#bd9aff,#fff,#9060e8);
+    background-size:300%;
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 25px #a77aff88);
+    animation:gradientMove 5s infinite alternate,heroTitle 1.3s ease both;
+    z-index:1;
+}
+
+@keyframes gradientMove {
+    to{background-position:100%}
+}
+
+@keyframes heroTitle {
+    from{opacity:0;transform:scale(.7) translateY(60px)}
+    to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.hero h2 {
+    font-size:19px;
+    letter-spacing:6px;
+    color:#d8c7ff;
+    font-weight:400;
+    z-index:1;
+}
+
+.hero p {
+    color:#bdb3ce;
+    margin:18px 0 30px;
+    font-size:13px;
+    letter-spacing:3px;
+    z-index:1;
+}
+
+.main-btn {
+    padding:14px 38px;
+    background:linear-gradient(120deg,#7046c2,#bd99ff);
+    color:white;
+    border:none;
+    border-radius:35px;
+    cursor:pointer;
+    box-shadow:0 0 30px #9867ed66;
+    transition:.35s;
+    z-index:1;
+}
+
+.main-btn:hover {
+    transform:translateY(-6px) scale(1.06);
+    box-shadow:0 0 45px #a77aff;
+}
+
+.scroll-hint {
+    position:absolute;
+    bottom:25px;
+    color:#b99bfa;
+    font-size:11px;
+    letter-spacing:4px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50%{transform:translateY(10px)}
+}
+
+@keyframes rise {
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* =========================
+   共用區塊
+========================= */
+
+section {padding:100px 8%}
+
+.heading {
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.heading span {
+    color:var(--purple);
+    letter-spacing:6px;
+    font-size:11px;
+}
+
+.heading h2 {
+    font-size:38px;
+    margin:10px 0;
+    color:var(--text);
+}
+
+.heading p {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(45px);
+    transition:opacity .8s,transform .8s;
+}
+
+.reveal.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   關於 BTS
+========================= */
+
+.about-box {
+    max-width:1000px;
+    margin:auto;
+    padding:45px;
+    border-radius:25px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    box-shadow:0 15px 50px #0003;
+    text-align:center;
+    line-height:2.2;
+    color:var(--muted);
+    position:relative;
+    overflow:hidden;
+}
+
+.about-box::before {
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:#a77aff22;
+    filter:blur(70px);
+    top:-80px;
+    left:-80px;
+}
+
+.about-box h3 {
+    font-size:27px;
+    color:var(--purple);
+    margin-bottom:18px;
+}
+
+/* =========================
+   團體特色
+========================= */
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.feature-card {
+    padding:30px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    transition:.35s;
+    text-align:center;
+}
+
+.feature-card:hover {
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px #9b6bff22;
+}
+
+.feature-card .emoji {font-size:38px}
+.feature-card h3 {color:var(--purple);margin:15px 0}
+.feature-card p {font-size:13px;color:var(--muted);line-height:1.9}
+
+/* =========================
+   時間軸
+========================= */
+
+.timeline {
+    max-width:850px;
+    margin:auto;
+    position:relative;
+}
+
+.timeline::before {
+    content:"";
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:linear-gradient(#8152d7,#d7c1ff,#8152d7);
+}
+
+.timeline-item {
+    width:50%;
+    padding:20px 35px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd) {left:0;text-align:right}
+.timeline-item:nth-child(even) {left:50%}
+
+.timeline-item::after {
+    content:"";
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#c8a7ff;
+    top:32px;
+    box-shadow:0 0 18px #b28aff;
+}
+
+.timeline-item:nth-child(odd)::after {right:-7px}
+.timeline-item:nth-child(even)::after {left:-7px}
+
+.timeline-content {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    transition:.3s;
+}
+
+.timeline-content:hover {transform:scale(1.04)}
+.timeline-content h3 {color:var(--purple);font-size:23px}
+.timeline-content h4 {margin:5px 0}
+.timeline-content p {font-size:13px;color:var(--muted);line-height:1.8}
+
+/* =========================
+   成員
+========================= */
+
+.search-area {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.search-area input {
+    width:min(350px,100%);
+    padding:13px 20px;
+    border-radius:30px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text);
+    outline:none;
+}
+
+.search-area button {
+    padding:12px 20px;
+    background:#8d62d7;
+    border:0;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+}
+
+.member-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.member-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+    position:relative;
+    transition:transform .2s,border .3s,box-shadow .3s;
+    transform-style:preserve-3d;
+}
+
+.member-card:hover {
+    border-color:var(--purple);
+    box-shadow:0 15px 40px #9b6bff33;
+}
+
+.member-photo {
+    height:420px;
+    background:linear-gradient(145deg,#302044,#8462b8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.member-photo img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    transition:.5s;
+}
+
+.member-card:hover .member-photo img {transform:scale(1.06)}
+
+.member-number {
+    position:absolute;
+    top:15px;
+    left:17px;
+    color:white;
+    font-size:12px;
+    letter-spacing:3px;
+    text-shadow:0 2px 5px black;
+}
+
+.favorite {
+    position:absolute;
+    top:12px;
+    right:15px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:1px solid #ffffff55;
+    background:#170e2b99;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.favorite.active {color:#ff73b8}
+
+.member-info {padding:22px;text-align:center}
+.member-info h3 {color:var(--purple);font-size:24px}
+.member-info p {color:var(--muted);font-size:12px;margin:8px 0 17px}
+
+.detail-btn {
+    padding:9px 25px;
+    border:1px solid var(--purple);
+    border-radius:25px;
+    background:transparent;
+    color:var(--text);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.detail-btn:hover {background:var(--purple);color:white}
+
+/* =========================
+   專輯
+========================= */
+
+.album-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.album-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.album-card:hover {
+    transform:translateY(-9px);
+    box-shadow:0 15px 35px #a77aff33;
+}
+
+.album-cover {
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    background:linear-gradient(135deg,#291747,#875cc2,#d1b6ff);
+    position:relative;
+    overflow:hidden;
+}
+
+.album-cover::after {
+    content:"";
+    position:absolute;
+    width:200%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,#ffffff33,transparent);
+    transform:translateX(-100%) rotate(20deg);
+    transition:.7s;
+}
+
+.album-card:hover .album-cover::after {transform:translateX(100%) rotate(20deg)}
+
+.album-info {padding:22px}
+.album-info h3 {color:var(--purple);font-size:20px}
+.album-info p {font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
+
+/* =========================
+   歌曲
+========================= */
+
+.song-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.song-card {
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--panel);
+    transition:.3s;
+}
+
+.song-card:hover {transform:translateY(-7px);border-color:var(--purple)}
+.song-icon {font-size:35px}
+.song-card h3 {color:var(--purple);margin:12px 0 5px}
+.song-card p {color:var(--muted);font-size:12px}
+.song-card button {
+    margin-top:15px;
+    padding:9px 20px;
+    border:0;
+    border-radius:25px;
+    background:#8d62d7;
+    color:white;
+    cursor:pointer;
+}
+
+.player {
+    max-width:650px;
+    margin:40px auto 0;
+    padding:25px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:22px;
+    text-align:center;
+}
+
+.player h3 {color:var(--purple)}
+.player audio {width:100%;margin-top:15px}
+
+/* =========================
+   成就統計
+========================= */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.stat {
+    padding:30px 15px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:20px;
+    text-align:center;
+}
+
+.stat h2 {font-size:38px;color:var(--purple)}
+.stat p {font-size:12px;color:var(--muted);margin-top:8px}
+
+/* =========================
+   ARMY 專區
+========================= */
+
+.ARMY-box {
+    max-width:900px;
+    margin:auto;
+    padding:55px 30px;
+    text-align:center;
+    background:linear-gradient(135deg,#271443,#5b348b,#291744);
+    border:1px solid #c7a4ff66;
+    border-radius:28px;
+    box-shadow:0 0 45px #9a6aff22;
+}
+
+.ARMY-box h2 {
+    font-size:35px;
+    color:white;
+    margin-bottom:15px;
+}
+
+.ARMY-box p {
+    color:#e0d2f7;
+    line-height:2;
+    font-size:14px;
+}
+
+.ARMY-box .heart {
+    display:block;
+    font-size:45px;
+    margin-top:15px;
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50%{transform:scale(1.2)}
+}
+
+/* =========================
+   人物彈窗
+========================= */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    background:#000d;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-box {
+    max-width:520px;
+    width:100%;
+    background:#1c1430;
+    border:1px solid #b58aff;
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    animation:pop .35s ease;
+}
+
+@keyframes pop {
+    from{transform:scale(.7) translateY(30px);opacity:0}
+    to{transform:scale(1) translateY(0);opacity:1}
+}
+
+.modal-box h2 {color:#c5a5ff;font-size:29px;margin-bottom:18px}
+.modal-box p {color:#e0d4f2;line-height:2;font-size:14px}
+
+.close-btn {
+    margin-top:25px;
+    padding:10px 30px;
+    border:0;
+    border-radius:25px;
+    background:#956be5;
+    color:white;
+    cursor:pointer;
+}
+
+/* =========================
+   頁尾
+========================= */
+
+footer {
+    padding:50px 20px;
+    background:#100b1c;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:#aaa0bd;
+}
+
+footer h2 {color:#bd9aff;letter-spacing:6px;margin-bottom:15px}
+footer p {font-size:12px;margin-top:10px}
+footer a {color:#c5a5ff;text-decoration:none}
+
+/* 回頂端 */
+
+.back-top {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:48px;
+    height:48px;
+    border:0;
+    border-radius:50%;
+    background:#9067df;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    z-index:100;
+    box-shadow:0 0 20px #a77aff66;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+.back-top.show {opacity:1;pointer-events:auto}
+.back-top:hover {transform:translateY(-5px)}
+
+/* =========================
+   追加互動特效：霓虹邊框、磁吸按鈕、浮動粒子
+========================= */
+:root{scroll-padding-top:85px}
+::selection{background:#a77aff;color:#fff}
+body:before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.12;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+.feature-card,.album-card,.song-card,.stat,.about-box,.ARMY-box{
+    position:relative;isolation:isolate;overflow:hidden;
+}
+.feature-card:before,.album-card:before,.song-card:before,.stat:before{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+    background:linear-gradient(125deg,transparent,#c7a5ff88,transparent,#8c5bdf88);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.4s;pointer-events:none;
+}
+.feature-card:hover:before,.album-card:hover:before,.song-card:hover:before,.stat:hover:before{opacity:1}
+.feature-card:after,.song-card:after{
+    content:"";position:absolute;width:130px;height:130px;right:-70px;top:-70px;
+    border-radius:50%;background:#a77aff22;filter:blur(20px);transition:.5s;pointer-events:none;
+}
+.feature-card:hover:after,.song-card:hover:after{transform:scale(2.2)}
+.album-cover{transition:filter .4s,transform .5s}
+.album-card:hover .album-cover{filter:saturate(1.35) brightness(1.12)}
+.main-btn,.detail-btn,.song-card button,.search-area button,.nav-btn,.close-btn{
+    position:relative;overflow:hidden;
+}
+.main-btn:after,.detail-btn:after,.song-card button:after,.search-area button:after,.close-btn:after{
+    content:"";position:absolute;top:-80%;left:-40%;width:30%;height:260%;
+    background:#ffffff55;transform:rotate(25deg) translateX(-220%);transition:.65s;
+}
+.main-btn:hover:after,.detail-btn:hover:after,.song-card button:hover:after,.search-area button:hover:after,.close-btn:hover:after{
+    transform:rotate(25deg) translateX(650%);
+}
+.member-photo:after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(120deg,transparent 25%,#ffffff20 50%,transparent 75%);
+    transform:translateX(-120%);transition:.8s;
+}
+.member-card:hover .member-photo:after{transform:translateX(120%)}
+.heading h2{text-shadow:0 0 22px #a77aff25}
+.timeline-content{box-shadow:0 10px 35px #0002}
+.timeline-item:after{animation:nodePulse 2s infinite}
+@keyframes nodePulse{50%{box-shadow:0 0 0 9px #a77aff18,0 0 25px #b28aff}}
+.reveal{will-change:transform,opacity}
+.floating-heart{
+    position:fixed;z-index:9998;pointer-events:none;font-size:18px;
+    animation:heartRise 1.1s ease-out forwards;filter:drop-shadow(0 0 8px #c49aff);
+}
+@keyframes heartRise{to{opacity:0;transform:translate(var(--move-x),-100px) scale(1.8) rotate(25deg)}}
+#backTop{backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* 完整升級：圖片備援、播放器控制、導覽狀態 */
+.nav-links a.active-link{color:#d7bdff;text-shadow:0 0 14px #b68aff}
+.search-status{width:100%;text-align:center;color:var(--muted);font-size:12px;min-height:18px}
+.image-placeholder{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#eee;background:radial-gradient(circle,#8d62d7,#21152f 70%);font-size:12px}
+.image-placeholder strong{font-size:58px;color:#fff;text-shadow:0 0 25px #c6a5ff}
+.member-photo.image-missing .image-placeholder{display:flex}
+.favorite-count{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;margin-left:5px;padding:0 6px;border-radius:20px;background:#fff2;color:#fff;font-size:11px}
+.player-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.player-controls button{border:1px solid var(--border);background:#8d62d7;color:white;border-radius:25px;padding:9px 15px;cursor:pointer;transition:.25s}
+.player-controls button:hover{transform:translateY(-2px);box-shadow:0 0 18px #a77aff77}
+.player-progress{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:11px}
+.player-progress input{flex:1;accent-color:#a77aff;cursor:pointer}
+.player-extra{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:11px}
+.player-extra input{width:100px;accent-color:#a77aff}
+.player-shortcut{margin-top:12px;color:var(--muted);font-size:10px}
+.modal-box{max-height:85vh;overflow:auto}
+.modal-member-image{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid #bd9aff;padding:4px;margin:0 auto 18px;display:block;background:#302044}
+.toast-message{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:10010;padding:11px 18px;border:1px solid #c5a5ff88;border-radius:30px;background:#1b1230ee;color:#fff;font-size:12px;box-shadow:0 0 25px #a77aff44;pointer-events:none;transition:.3s}
+.toast-message.show{opacity:1;transform:translate(-50%,0)}
+.intro-skip{position:absolute;bottom:28px;right:28px;border:1px solid #a77aff77;background:#160d29;color:#cdb7ff;border-radius:20px;padding:8px 14px;font-size:10px;letter-spacing:2px;cursor:pointer}
+body.light nav{background:#f4edffed}
+body.light .nav-links a,body.light .menu-toggle{color:#302044}
+body.light .nav-btn{color:#302044}
+body.light .modal-box{background:#f4edff}
+body.light .modal-box p{color:#493b60}
+@media(max-width:650px){.player-progress{gap:6px}.player-controls button{padding:8px 12px}.modal-box{padding:25px}}
+
+/* =========================
+   響應式
+========================= */
+
+@media(max-width:900px) {
+    .member-grid,.album-grid,.song-grid {grid-template-columns:repeat(2,1fr)}
+    .feature-grid {grid-template-columns:repeat(2,1fr)}
+    .stats {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px) {
+    nav {padding:14px 5%}
+    .menu-toggle {display:block}
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:65px;
+        left:0;
+        width:100%;
+        padding:25px;
+        background:#100b20f5;
+        flex-direction:column;
+        gap:22px;
+        border-bottom:1px solid var(--border);
+    }
+    .nav-links.active {display:flex}
+    .member-grid,.album-grid,.song-grid,.feature-grid {grid-template-columns:1fr}
+    section {padding:75px 6%}
+    .member-photo {height:420px}
+    .heading h2 {font-size:30px}
+    .timeline::before {left:8px}
+    .timeline-item,.timeline-item:nth-child(even),.timeline-item:nth-child(odd) {
+        width:100%;
+        left:0;
+        text-align:left;
+        padding:15px 15px 15px 35px;
+    }
+    .timeline-item:nth-child(odd)::after,
+    .timeline-item:nth-child(even)::after {left:1px}
+    .about-box {padding:25px}
+    .hero h1 {letter-spacing:8px}
+    .hero h2 {font-size:14px}
+    .stats {grid-template-columns:repeat(2,1fr)}
+    #cursorGlow {display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 全新星際能量進場動畫 -->
+<div id="intro" aria-label="BTS Purple Galaxy loading">
+    <div class="intro-grid"></div>
+    <div class="intro-beam"></div>
+    <div class="intro-particles" id="introParticles"></div>
+    <div class="intro-emblem"><div class="intro-core"></div></div>
+    <div class="intro-title">BTS</div>
+    <div class="intro-sub">A PURPLE UNIVERSE · SEVEN AS ONE</div>
+    <div class="intro-status">ENTERING THE GALAXY</div>
+    <button type="button" class="intro-skip" onclick="hideIntro()">SKIP INTRO ✦</button>
+</div>
+
+<div id="scrollProgress"></div>
+<div id="stars"></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div id="cursorGlow"></div>
+
+<!-- 導覽列 -->
+<nav>
+    <a href="#home" class="logo">BTS ✦</a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" onclick="closeMenu()">首頁</a>
+        <a href="#about" onclick="closeMenu()">關於 BTS</a>
+        <a href="#features" onclick="closeMenu()">團體特色</a>
+        <a href="#history" onclick="closeMenu()">歷史</a>
+        <a href="#members" onclick="closeMenu()">成員</a>
+        <a href="#albums" onclick="closeMenu()">專輯</a>
+        <a href="#songs" onclick="closeMenu()">歌曲</a>
+        <a href="#army" onclick="closeMenu()">ARMY</a>
+        <button class="nav-btn" onclick="toggleTheme()">☀</button>
+    </div>
+</nav>
+
+<!-- 首頁 -->
+<header class="hero" id="home">
+    <div class="hero-orb"></div>
+
+    <div class="hero-label">WELCOME TO THE PURPLE GALAXY</div>
+    <h1>BTS</h1>
+    <h2>방탄소년단 · 防彈少年團</h2>
+    <p>SEVEN MEMBERS · ONE HEART · FOREVER ARMY</p>
+
+    <button class="main-btn" onclick="document.getElementById('members').scrollIntoView()">
+        EXPLORE BTS ✦
+    </button>
+
+    <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<!-- 關於 -->
+<section id="about">
+    <div class="heading reveal">
+        <span>WHO WE ARE</span>
+        <h2>ABOUT BTS</h2>
+        <p>認識防彈少年團</p>
+    </div>
+
+    <div class="about-box reveal">
+        <h3>Beyond The Scene 💜</h3>
+        BTS（防彈少年團）是韓國七人男子音樂團體，
+        於 2013 年 6 月正式出道。
+
+        <br><br>
+
+        七位成員分別為 RM、Jin、SUGA、j-hope、
+        Jimin、V 和 Jung Kook。
+
+        <br><br>
+
+        他們透過音樂、舞蹈和表演，
+        分享青春、夢想、自我認同與成長的故事。
+
+        <br><br>
+
+        BTS 不只是一個音樂團體，
+        也透過作品與世界各地的粉絲建立連結。
+
+        <br><br>
+
+        <strong style="color:#b895ff">I PURPLE YOU 💜</strong>
+    </div>
+</section>
+
+<!-- 團體特色 -->
+<section id="features">
+    <div class="heading reveal">
+        <span>OUR IDENTITY</span>
+        <h2>WHAT MAKES BTS SPECIAL</h2>
+        <p>BTS 的音樂與舞台魅力</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card reveal">
+            <div class="emoji">🎤</div>
+            <h3>音樂創作</h3>
+            <p>成員參與作詞、作曲及音樂製作，將個人經歷與想法融入作品。</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="emoji">💃</div>
+            <h3>舞台表演</h3>
+            <p>結合舞蹈、歌唱與舞台設計，展現充滿能量的表演風格。</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="emoji">🌎</div>
+            <h3>全球影響力</h3>
+            <p>透過音樂與演出，讓不同國家和文化背景的聽眾產生共鳴。</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="emoji">💜</div>
+            <h3>粉絲連結</h3>
+            <p>與 ARMY 建立緊密的互動關係，分享音樂與生活中的感動。</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="emoji">✨</div>
+            <h3>多元風格</h3>
+            <p>從嘻哈、流行到抒情音樂，不斷嘗試不同的音樂方向。</p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="emoji">🚀</div>
+            <h3>持續成長</h3>
+            <p>團體與成員透過不同作品，持續探索新的音樂與表演可能。</p>
+        </div>
+    </div>
+</section>
+
+<!-- 歷史時間軸 -->
+<section id="history">
+    <div class="heading reveal">
+        <span>OUR JOURNEY</span>
+        <h2>BTS HISTORY</h2>
+        <p>一起回顧重要的音樂歷程</p>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2013</h3>
+                <h4>正式出道</h4>
+                <p>以《2 COOL 4 SKOOL》出道，展開七位成員的音樂旅程。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2015</h3>
+                <h4>花樣年華系列</h4>
+                <p>透過《花樣年華》系列，描繪青春、友情與成長。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2017</h3>
+                <h4>國際舞台</h4>
+                <p>以《LOVE YOURSELF 承 'Her'》等作品拓展全球影響力。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2018</h3>
+                <h4>LOVE YOURSELF</h4>
+                <p>持續透過音樂傳達自我認同與愛的主題。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2020</h3>
+                <h4>Dynamite</h4>
+                <p>推出全英文單曲《Dynamite》，歌曲受到全球聽眾關注。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2021</h3>
+                <h4>Butter</h4>
+                <p>推出《Butter》，延續活潑、輕快的流行音樂風格。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2022</h3>
+                <h4>個人音樂探索</h4>
+                <p>成員陸續展開個人音樂活動，探索不同的創作方向。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item reveal">
+            <div class="timeline-content">
+                <h3>2025</h3>
+                <h4>團體活動新階段</h4>
+                <p>成員完成兵役義務後，逐步迎接團體活動的新篇章。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 成員介紹 -->
+<section id="members">
+    <div class="heading reveal">
+        <span>MEET THE MEMBERS</span>
+        <h2>SEVEN MEMBERS</h2>
+        <p>七位成員，七種魅力</p>
+    </div>
+
+    <div class="search-area reveal">
+        <input id="searchInput" placeholder="搜尋成員，例如 RM、Jin、柾國..." oninput="searchMembers()">
+        <button onclick="showFavorites()">❤️ 我的收藏 <span class="favorite-count" id="favoriteCount">0</span></button>
+        <button onclick="showAll()">全部成員</button>
+        <div class="search-status" id="searchStatus" aria-live="polite">目前顯示全部 7 位成員</div>
+    </div>
+
+    <div class="member-grid" id="memberGrid">
+
+        <div class="member-card reveal" data-name="rm 南俊 namjoon">
+            <div class="member-photo">
+                <img src="images/rm.jpg" alt="RM" loading="lazy" onerror="this.classList.add('image-error');this.parentElement.classList.add('image-missing')"><div class="image-placeholder"><strong>RM</strong><span>請確認 images/rm.jpg</span></div>
+                <span class="member-number">01 / BTS</span>
+                <button class="favorite" onclick="favorite(event,0)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>RM</h3>
+                <p>金南俊 · KIM NAMJOON</p>
+                <button class="detail-btn" onclick="showDetail(0)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="jin 碩珍 seokjin">
+            <div class="member-photo">
+                <img src="images/jin.jpg" alt="Jin">
+                <span class="member-number">02 / BTS</span>
+                <button class="favorite" onclick="favorite(event,1)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>JIN</h3>
+                <p>金碩珍 · KIM SEOKJIN</p>
+                <button class="detail-btn" onclick="showDetail(1)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="suga 玧其 yoongi">
+            <div class="member-photo">
+                <img src="images/suga.jpg" alt="SUGA" loading="lazy" onerror="this.classList.add('image-error');this.parentElement.classList.add('image-missing')"><div class="image-placeholder"><strong>SUGA</strong><span>請確認 images/suga.jpg</span></div>
+                <span class="member-number">03 / BTS</span>
+                <button class="favorite" onclick="favorite(event,2)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>SUGA</h3>
+                <p>閔玧其 · MIN YOONGI</p>
+                <button class="detail-btn" onclick="showDetail(2)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="jhope hope 號錫 hoseok">
+            <div class="member-photo">
+                <img src="images/jhope.jpg" alt="j-hope" loading="lazy" onerror="this.classList.add('image-error');this.parentElement.classList.add('image-missing')"><div class="image-placeholder"><strong>j-hope</strong><span>請確認 images/jhope.jpg</span></div>
+                <span class="member-number">04 / BTS</span>
+                <button class="favorite" onclick="favorite(event,3)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>j-hope</h3>
+                <p>鄭號錫 · JUNG HOSEOK</p>
+                <button class="detail-btn" onclick="showDetail(3)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="jimin 智旻">
+            <div class="member-photo">
+                <img src="images/jimin.jpg" alt="Jimin">
+                <span class="member-number">05 / BTS</span>
+                <button class="favorite" onclick="favorite(event,4)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>JIMIN</h3>
+                <p>朴智旻 · PARK JIMIN</p>
+                <button class="detail-btn" onclick="showDetail(4)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="v 泰亨 taehyung">
+            <div class="member-photo">
+                <img src="images/v.jpg" alt="V" loading="lazy" onerror="this.classList.add('image-error');this.parentElement.classList.add('image-missing')"><div class="image-placeholder"><strong>V</strong><span>請確認 images/v.jpg</span></div>
+                <span class="member-number">06 / BTS</span>
+                <button class="favorite" onclick="favorite(event,5)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>V</h3>
+                <p>金泰亨 · KIM TAEHYUNG</p>
+                <button class="detail-btn" onclick="showDetail(5)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+        <div class="member-card reveal" data-name="jungkook jk 柾國">
+            <div class="member-photo">
+                <img src="images/jungkook.jpg" alt="Jung Kook">
+                <span class="member-number">07 / BTS</span>
+                <button class="favorite" onclick="favorite(event,6)">♡</button>
+            </div>
+            <div class="member-info">
+                <h3>JUNG KOOK</h3>
+                <p>田柾國 · JEON JUNGKOOK</p>
+                <button class="detail-btn" onclick="showDetail(6)">查看介紹 ↗</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 專輯介紹 -->
+<section id="albums">
+    <div class="heading reveal">
+        <span>MUSIC JOURNEY</span>
+        <h2>ALBUM COLLECTION</h2>
+        <p>認識 BTS 的代表專輯</p>
+    </div>
+
+    <div class="album-grid">
+        <div class="album-card reveal">
+            <div class="album-cover">🎓</div>
+            <div class="album-info">
+                <h3>2 COOL 4 SKOOL</h3>
+                <p>2013 · BTS 出道作品，以青春與夢想為主題，展開音樂旅程。</p>
+            </div>
+        </div>
+
+        <div class="album-card reveal">
+            <div class="album-cover">🌸</div>
+            <div class="album-info">
+                <h3>花樣年華</h3>
+                <p>2015 · 透過青春系列作品，描繪成長、友情與人生中的變化。</p>
+            </div>
+        </div>
+
+        <div class="album-card reveal">
+            <div class="album-cover">💜</div>
+            <div class="album-info">
+                <h3>LOVE YOURSELF</h3>
+                <p>2017–2018 · 以愛、成長與自我認同為核心的重要系列。</p>
+            </div>
+        </div>
+
+        <div class="album-card reveal">
+            <div class="album-cover">🗺️</div>
+            <div class="album-info">
+                <h3>MAP OF THE SOUL</h3>
+                <p>2019–2020 · 探索內在、人格與自我理解的音樂作品。</p>
+            </div>
+        </div>
+
+        <div class="album-card reveal">
+            <div class="album-cover">✨</div>
+            <div class="album-info">
+                <h3>BE</h3>
+                <p>2020 · 在變動的生活中，以音樂分享感受與希望。</p>
+            </div>
+        </div>
+
+        <div class="album-card reveal">
+            <div class="album-cover">🌅</div>
+            <div class="album-info">
+                <h3>PROOF</h3>
+                <p>2022 · 回顧團體歷程，收錄代表作品與不同時期的音樂。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 歌曲 -->
+<section id="songs">
+    <div class="heading reveal">
+        <span>MUSIC COLLECTION</span>
+        <h2>POPULAR SONGS</h2>
+        <p>一起感受 BTS 的音樂</p>
+    </div>
+
+    <div class="song-grid">
+        <div class="song-card reveal">
+            <div class="song-icon">💜</div>
+            <h3>Dynamite</h3>
+            <p>2020 · Disco Pop</p>
+            <button onclick="playSong('dynamite')">播放歌曲 ▶</button>
+        </div>
+
+        <div class="song-card reveal">
+            <div class="song-icon">✨</div>
+            <h3>Butter</h3>
+            <p>2021 · Dance Pop</p>
+            <button onclick="playSong('butter')">播放歌曲 ▶</button>
+        </div>
+
+        <div class="song-card reveal">
+            <div class="song-icon">🌸</div>
+            <h3>Spring Day</h3>
+            <p>2017 · Alternative Hip Hop</p>
+            <button onclick="playSong('springday')">播放歌曲 ▶</button>
+        </div>
+
+        <div class="song-card reveal">
+            <div class="song-icon">🔥</div>
+            <h3>DNA</h3>
+            <p>2017 · EDM Pop</p>
+            <button onclick="playSong('dna')">播放歌曲 ▶</button>
+        </div>
+
+        <div class="song-card reveal">
+            <div class="song-icon">🌙</div>
+            <h3>Fake Love</h3>
+            <p>2018 · Pop</p>
+            <button onclick="playSong('fakelove')">播放歌曲 ▶</button>
+        </div>
+
+        <div class="song-card reveal">
+            <div class="song-icon">⭐</div>
+            <h3>Boy With Luv</h3>
+            <p>2019 · Pop</p>
+            <button onclick="playSong('boywithluv')">播放歌曲 ▶</button>
+        </div>
+    </div>
+
+    <div class="player reveal">
+        <h3>🎧 PURPLE MUSIC PLAYER</h3>
+        <p id="nowPlaying" style="color:var(--muted);margin-top:10px">目前尚未播放歌曲</p>
+        <audio id="audioPlayer" controls preload="metadata">
+            您的瀏覽器不支援音樂播放。
+        </audio>
+        <div class="player-controls">
+            <button type="button" onclick="previousSong()">⏮ 上一首</button>
+            <button type="button" onclick="togglePlayPause()" id="playPauseBtn">▶ 播放 / 暫停</button>
+            <button type="button" onclick="nextSong()">下一首 ⏭</button>
+            <button type="button" onclick="toggleShuffle()" id="shuffleBtn">🔀 隨機：關</button>
+        </div>
+        <div class="player-progress">
+            <span id="currentTime">0:00</span>
+            <input id="musicSeek" type="range" min="0" max="100" value="0" aria-label="歌曲播放進度">
+            <span id="duration">0:00</span>
+        </div>
+        <div class="player-extra"><span>音量</span><input id="volumeControl" type="range" min="0" max="1" step="0.05" value="1" aria-label="音量"></div>
+        <p class="player-shortcut">快捷鍵：空白鍵播放／暫停，←／→ 快退或快轉 5 秒</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px">
+            請將合法音樂檔案放入 music 資料夾。
+        </p>
+    </div>
+</section>
+
+<!-- 成就 -->
+<section id="achievements">
+    <div class="heading reveal">
+        <span>OUR RECORD</span>
+        <h2>BTS UNIVERSE</h2>
+        <p>團體的重要特色</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat reveal">
+            <h2 class="counter" data-target="7">0</h2>
+            <p>MEMBERS</p>
+        </div>
+        <div class="stat reveal">
+            <h2 class="counter" data-target="2013">0</h2>
+            <p>DEBUT YEAR</p>
+        </div>
+        <div class="stat reveal">
+            <h2>ARMY</h2>
+            <p>FANDOM</p>
+        </div>
+        <div class="stat reveal">
+            <h2>💜</h2>
+            <p>I PURPLE YOU</p>
+        </div>
+    </div>
+</section>
+
+<!-- ARMY -->
+<section id="army">
+    <div class="ARMY-box reveal">
+        <h2>TO. ARMY 💜</h2>
+        <p>
+            因為有音樂，讓不同地方的人相遇。<br>
+            因為有七位成員，創造出許多難忘的回憶。<br>
+            不論身在何處，都能透過音樂感受到彼此的連結。<br>
+            這就是 BTS 與 ARMY 一起創造的紫色世界。
+        </p>
+        <span class="heart">💜</span>
+        <p style="letter-spacing:4px;margin-top:15px">WE PURPLE YOU</p>
+    </div>
+</section>
+
+<!-- 成員介紹彈窗 -->
+<div class="modal" id="detailModal" onclick="closeOutside(event)">
+    <div class="modal-box">
+        <img class="modal-member-image" id="detailImage" src="" alt="成員照片">
+        <h2 id="detailName"></h2>
+        <p id="detailText"></p>
+        <button class="close-btn" onclick="closeModal()">關閉 ✕</button>
+    </div>
+</div>
+
+<!-- 頁尾 -->
+<footer>
+    <h2>BTS ✦ ARMY</h2>
+    <p>WELCOME TO OUR PURPLE GALAXY</p>
+    <p>SEVEN MEMBERS · ONE HEART · FOREVER</p>
+    <p style="margin-top:20px">
+        <a href="https://ibighit.com/zh/bts/profile" target="_blank" rel="noopener">
+            BTS 官方成員介紹 ↗
+        </a>
+    </p>
+    <p style="margin-top:20px">© 2026 BTS FAN WEBSITE · 非官方粉絲網站</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+
+<script>
+
+/* =========================
+   進場動畫
+========================= */
+
+function createIntroParticles(){
+    const holder=document.getElementById("introParticles");
+    if(!holder)return;
+    for(let i=0;i<34;i++){
+        const dot=document.createElement("i");
+        dot.style.left=(10+Math.random()*80)+"%";
+        dot.style.top=(15+Math.random()*70)+"%";
+        dot.style.setProperty("--dx",(Math.random()-.5)*520+"px");
+        dot.style.setProperty("--dy",(Math.random()-.5)*420+"px");
+        dot.style.animationDelay=(Math.random()*1.8)+"s";
+        holder.appendChild(dot);
+    }
+}
+createIntroParticles();
+function hideIntro(){
+    const intro=document.getElementById("intro");
+    if(intro)intro.classList.add("hide");
+}
+window.addEventListener("load",()=>setTimeout(hideIntro,3000));
+setTimeout(hideIntro,5200);
+
+/* =========================
+   星空
+========================= */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<130;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDelay=Math.random()*4+"s";
+    star.style.opacity=Math.random();
+    stars.appendChild(star);
+}
+
+for(let i=0;i<5;i++){
+    const shooting=document.createElement("div");
+    shooting.className="shooting-star";
+    shooting.style.top=Math.random()*70+"%";
+    shooting.style.left=Math.random()*100+"%";
+    shooting.style.animationDelay=i*2+"s";
+    stars.appendChild(shooting);
+}
+
+/* =========================
+   滑鼠光暈
+========================= */
+
+document.addEventListener("mousemove",function(e){
+    const glow=document.getElementById("cursorGlow");
+    glow.style.left=e.clientX+"px";
+    glow.style.top=e.clientY+"px";
+});
+
+/* =========================
+   點擊紫色星塵 + 首頁視差
+========================= */
+document.addEventListener("click",function(e){
+    if(e.target.closest("button,a"))return;
+    const heart=document.createElement("span");
+    heart.className="floating-heart";
+    heart.textContent=["✦","✧","💜","✦"][Math.floor(Math.random()*4)];
+    heart.style.left=e.clientX+"px";
+    heart.style.top=e.clientY+"px";
+    heart.style.setProperty("--move-x",(Math.random()*90-45)+"px");
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1200);
+});
+const hero=document.querySelector(".hero");
+if(hero && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    hero.addEventListener("mousemove",e=>{
+        const r=hero.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5;
+        const y=(e.clientY-r.top)/r.height-.5;
+        const orb=hero.querySelector(".hero-orb");
+        if(orb)orb.style.transform=`translate(${x*18}px,${y*18}px) rotate(${x*8}deg)`;
+    });
+    hero.addEventListener("mouseleave",()=>{
+        const orb=hero.querySelector(".hero-orb");
+        if(orb)orb.style.transform="";
+    });
+}
+
+/* =========================
+   滾動進度與回頂端
+========================= */
+
+window.addEventListener("scroll",function(){
+    const scrollTop=window.scrollY;
+    const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById("scrollProgress").style.width=
+        (maxScroll>0?scrollTop/maxScroll*100:0)+"%";
+
+    document.getElementById("backTop").classList.toggle("show",scrollTop>400);
+});
+
+/* =========================
+   滾動進場
+========================= */
+
+const observer=new IntersectionObserver(function(entries){
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* =========================
+   成員資料
+========================= */
+
+const memberData=[
+    {
+        name:"RM｜金南俊",
+        birthday:"1994 年 9 月 12 日",
+        role:"隊長、饒舌、作詞、音樂製作",
+        intro:"BTS 的隊長，喜歡藝術、文學與音樂創作，擅長將想法融入音樂作品。",
+        song:"Wild Flower"
+    },
+    {
+        name:"Jin｜金碩珍",
+        birthday:"1992 年 12 月 4 日",
+        role:"主唱",
+        intro:"擁有溫暖的歌聲與幽默的個性，在舞台上展現獨特魅力。",
+        song:"The Astronaut"
+    },
+    {
+        name:"SUGA｜閔玧其",
+        birthday:"1993 年 3 月 9 日",
+        role:"饒舌、作詞、作曲、音樂製作",
+        intro:"擅長音樂創作與製作，也以 Agust D 的名稱發表個人作品。",
+        song:"Daechwita"
+    },
+    {
+        name:"j-hope｜鄭號錫",
+        birthday:"1994 年 2 月 18 日",
+        role:"饒舌、舞蹈、表演",
+        intro:"以出色的舞蹈能力與充滿活力的舞台表現受到喜愛。",
+        song:"MORE"
+    },
+    {
+        name:"Jimin｜朴智旻",
+        birthday:"1995 年 10 月 13 日",
+        role:"主唱、舞蹈",
+        intro:"擁有細膩的舞蹈表現與獨特歌聲，舞台魅力十分鮮明。",
+        song:"Like Crazy"
+    },
+    {
+        name:"V｜金泰亨",
+        birthday:"1995 年 12 月 30 日",
+        role:"主唱",
+        intro:"以獨特的低音嗓音、藝術氣質與個人魅力受到喜愛。",
+        song:"Slow Dancing"
+    },
+    {
+        name:"Jung Kook｜田柾國",
+        birthday:"1997 年 9 月 1 日",
+        role:"主唱、舞蹈、表演",
+        intro:"具有全面的舞台能力，從歌唱到舞蹈都展現出色表現。",
+        song:"Seven"
+    }
+];
+
+/* =========================
+   成員彈窗
+========================= */
+
+function showDetail(index){
+    const m=memberData[index];
+
+    document.getElementById("detailName").innerText=m.name;
+    const imagePaths=["images/rm.jpg","images/jin.jpg","images/suga.jpg","images/jhope.jpg","images/jimin.jpg","images/v.jpg","images/jungkook.jpg"];
+    const detailImage=document.getElementById("detailImage");
+    detailImage.src=imagePaths[index];
+    detailImage.style.display="block";
+    detailImage.onerror=()=>{detailImage.style.display="none";};
+
+    document.getElementById("detailText").innerHTML=
+        "🎂 生日："+m.birthday+
+        "<br><br>🎤 擅長："+m.role+
+        "<br><br>💜 個人介紹："+m.intro+
+        "<br><br>🎵 代表作品："+m.song;
+
+    document.getElementById("detailModal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("detailModal").style.display="none";
+}
+
+function closeOutside(event){
+    if(event.target.id==="detailModal") closeModal();
+}
+
+document.addEventListener("keydown",function(e){
+    if(e.key==="Escape") closeModal();
+});
+
+/* =========================
+   搜尋
+========================= */
+
+function searchMembers(){
+    const value=document.getElementById("searchInput").value.trim().toLowerCase();
+    let shown=0;
+    document.querySelectorAll(".member-card").forEach(card=>{
+        const matched=card.dataset.name.toLowerCase().includes(value);
+        card.style.display=matched?"":"none";
+        if(matched)shown++;
+    });
+    const status=document.getElementById("searchStatus");
+    if(status)status.textContent=value?`搜尋「${value}」：找到 ${shown} 位成員`:`目前顯示全部 ${shown} 位成員`;
+}
+
+/* =========================
+   收藏
+========================= */
+
+let favorites=[];
+
+try {
+    favorites=JSON.parse(localStorage.getItem("btsFavorites")||"[]");
+    if(!Array.isArray(favorites)) favorites=[];
+} catch(e) {
+    favorites=[];
+}
+
+function updateFavorites(){
+    document.querySelectorAll(".favorite").forEach((btn,index)=>{
+        btn.classList.toggle("active",favorites.includes(index));
+        btn.innerText=favorites.includes(index)?"♥":"♡";
+    });
+    const count=document.getElementById("favoriteCount");
+    if(count)count.textContent=favorites.length;
+}
+
+function favorite(event,index){
+    event.stopPropagation();
+
+    if(favorites.includes(index)){
+        favorites=favorites.filter(item=>item!==index);
+    }else{
+        favorites.push(index);
+    }
+
+    localStorage.setItem("btsFavorites",JSON.stringify(favorites));
+    updateFavorites();
+}
+
+function showFavorites(){
+    document.getElementById("searchInput").value="";
+    let shown=0;
+    document.querySelectorAll(".member-card").forEach((card,index)=>{
+        const matched=favorites.includes(index);
+        card.style.display=matched?"":"none";
+        if(matched)shown++;
+    });
+    document.getElementById("searchStatus").textContent=`我的收藏：${shown} 位成員`;
+}
+
+function showAll(){
+    document.getElementById("searchInput").value="";
+    document.querySelectorAll(".member-card").forEach(card=>card.style.display="");
+    document.getElementById("searchStatus").textContent="目前顯示全部 7 位成員";
+}
+
+updateFavorites();
+
+/* 完整音樂播放器：播放清單、前後首、隨機、音量與進度 */
+const songs={dynamite:"dynamite.mp3",butter:"butter.mp3",springday:"springday.mp3",dna:"dna.mp3",fakelove:"fakelove.mp3",boywithluv:"boywithluv.mp3"};
+const songNames={dynamite:"Dynamite",butter:"Butter",springday:"Spring Day",dna:"DNA",fakelove:"Fake Love",boywithluv:"Boy With Luv"};
+const playlist=Object.keys(songs);
+let currentSongIndex=0;
+let shuffleEnabled=false;
+const audioPlayer=document.getElementById("audioPlayer");
+
+function playSong(name){
+    const index=playlist.indexOf(name);
+    if(index<0)return;
+    currentSongIndex=index;
+    audioPlayer.src="music/"+songs[name];
+    audioPlayer.load();
+    audioPlayer.play().then(()=>{
+        document.getElementById("nowPlaying").innerText="正在播放："+songNames[name];
+        updatePlayButton();
+    }).catch(()=>{
+        document.getElementById("nowPlaying").innerText="無法播放："+songNames[name]+"。請確認 music 資料夾內有正確的 MP3 檔案。";
+        showToast("找不到音樂檔案，請檢查 music 資料夾");
+    });
+}
+function nextSong(){
+    currentSongIndex=shuffleEnabled?Math.floor(Math.random()*playlist.length):(currentSongIndex+1)%playlist.length;
+    playSong(playlist[currentSongIndex]);
+}
+function previousSong(){
+    if(audioPlayer.currentTime>3){audioPlayer.currentTime=0;return;}
+    currentSongIndex=(currentSongIndex-1+playlist.length)%playlist.length;
+    playSong(playlist[currentSongIndex]);
+}
+function togglePlayPause(){
+    if(!audioPlayer.src){playSong(playlist[currentSongIndex]);return;}
+    if(audioPlayer.paused)audioPlayer.play().then(updatePlayButton).catch(()=>showToast("目前無法播放這首歌曲"));
+    else{audioPlayer.pause();updatePlayButton();}
+}
+function toggleShuffle(){
+    shuffleEnabled=!shuffleEnabled;
+    document.getElementById("shuffleBtn").textContent=shuffleEnabled?"🔀 隨機：開":"🔀 隨機：關";
+    showToast(shuffleEnabled?"已開啟隨機播放":"已關閉隨機播放");
+}
+function updatePlayButton(){document.getElementById("playPauseBtn").textContent=audioPlayer.paused?"▶ 繼續播放":"⏸ 暫停播放";}
+function formatTime(seconds){
+    if(!Number.isFinite(seconds))return "0:00";
+    return Math.floor(seconds/60)+":"+Math.floor(seconds%60).toString().padStart(2,"0");
+}
+audioPlayer.addEventListener("play",updatePlayButton);
+audioPlayer.addEventListener("pause",updatePlayButton);
+audioPlayer.addEventListener("loadedmetadata",()=>document.getElementById("duration").textContent=formatTime(audioPlayer.duration));
+audioPlayer.addEventListener("timeupdate",()=>{
+    document.getElementById("currentTime").textContent=formatTime(audioPlayer.currentTime);
+    document.getElementById("duration").textContent=formatTime(audioPlayer.duration);
+    if(Number.isFinite(audioPlayer.duration)&&audioPlayer.duration>0)document.getElementById("musicSeek").value=audioPlayer.currentTime/audioPlayer.duration*100;
+});
+audioPlayer.addEventListener("ended",nextSong);
+document.getElementById("musicSeek").addEventListener("input",e=>{
+    if(Number.isFinite(audioPlayer.duration)&&audioPlayer.duration>0)audioPlayer.currentTime=Number(e.target.value)/100*audioPlayer.duration;
+});
+document.getElementById("volumeControl").addEventListener("input",e=>audioPlayer.volume=Number(e.target.value));
+document.addEventListener("keydown",e=>{
+    const tag=document.activeElement?.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="BUTTON")return;
+    if(e.code==="Space"&&document.getElementById("detailModal").style.display!=="flex"){e.preventDefault();togglePlayPause();}
+    if(e.key==="ArrowRight"&&audioPlayer.src)audioPlayer.currentTime=Math.min(audioPlayer.duration||0,audioPlayer.currentTime+5);
+    if(e.key==="ArrowLeft"&&audioPlayer.src)audioPlayer.currentTime=Math.max(0,audioPlayer.currentTime-5);
+});
+
+/* =========================
+   深淺色切換
+========================= */
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+    try{localStorage.setItem("btsTheme",document.body.classList.contains("light")?"light":"dark");}catch(e){}
+}
+try{if(localStorage.getItem("btsTheme")==="light")document.body.classList.add("light");}catch(e){}
+
+let toastTimer;
+function showToast(message){
+    const toast=document.getElementById("toastMessage");
+    if(!toast)return;
+    toast.textContent=message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+
+/* =========================
+   手機選單
+========================= */
+
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu(){
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+/* =========================
+   成就數字動畫
+========================= */
+
+const counterObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+
+        const el=entry.target;
+        const target=Number(el.dataset.target);
+        let current=0;
+        const step=Math.max(1,Math.ceil(target/60));
+
+        const timer=setInterval(()=>{
+            current+=step;
+            if(current>=target){
+                current=target;
+                clearInterval(timer);
+            }
+            el.innerText=current;
+        },25);
+
+        counterObserver.unobserve(el);
+    });
+},{threshold:.5});
+
+document.querySelectorAll(".counter").forEach(el=>counterObserver.observe(el));
+
+/* 導覽列目前區塊提示 */
+const navSections=[...document.querySelectorAll("header[id],section[id]")];
+const navLinks=[...document.querySelectorAll(".nav-links a[href^='#']")];
+const navObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            navLinks.forEach(link=>link.classList.toggle("active-link",link.getAttribute("href")==="#"+entry.target.id));
+        }
+    });
+},{rootMargin:"-35% 0px -55% 0px"});
+navSections.forEach(section=>navObserver.observe(section));
+
+/* =========================
+   成員卡片 3D 傾斜
+========================= */
+
+if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+    document.querySelectorAll(".member-card").forEach(card=>{
+        card.addEventListener("mousemove",function(e){
+            const rect=card.getBoundingClientRect();
+            const x=e.clientX-rect.left;
+            const y=e.clientY-rect.top;
+
+            const rotateY=(x/rect.width-.5)*10;
+            const rotateX=(.5-y/rect.height)*10;
+
+            card.style.transform=
+                "perspective(800px) rotateX("+rotateX+"deg) rotateY("+rotateY+"deg) translateY(-5px)";
+        });
+
+        card.addEventListener("mouseleave",function(){
+            card.style.transform="";
+        });
+    });
+}
+
+</script>
+
+</body>
+</html>
